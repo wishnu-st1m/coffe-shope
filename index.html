@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kampus Khupi | Elevasi Digital UMKM</title>
+    <meta name="description"
+        content="Kampus Khupi menyediakan jasa pembuatan website profesional khusus untuk UMKM dengan sentuhan desain modern dan premium.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@300;400;500&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #2D1B14;
+            --secondary: #6D4C41;
+            --accent: #C6A664;
+            --bg: #FAF7F2;
+            --text-main: #1A0F0A;
+            --text-muted: #5D4037;
+            --white: #FFFFFF;
+            --glass: rgba(255, 255, 255, 0.8);
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        .logo {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        /* --- Scrollbar --- */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--secondary);
+            border-radius: 10px;
+        }
+
+        /* --- Navigation --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            padding: 1rem 10%;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover {
+            color: var(--accent);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 10%;
+            position: relative;
+            background: linear-gradient(135deg, rgba(250, 247, 242, 0.9) 0%, rgba(250, 247, 242, 0.7) 100%),
+                url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=80&w=1920');
+            background-size: cover;
+            background-position: center;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 700px;
+            z-index: 2;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 550px;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+            box-shadow: 0 10px 20px rgba(45, 27, 20, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(45, 27, 20, 0.3);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: var(--white);
+            transform: translateY(-5px);
+        }
+
+        /* --- Horizontal Scroll Structure --- */
+        .horizontal-scroll-container {
+            height: 350vh;
+            /* Adjust based on desired scroll speed/length */
+            position: relative;
+            background-color: var(--bg);
+        }
+
+        .sticky-wrapper {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+
+        .horizontal-track {
+            display: flex;
+            width: 300vw;
+            /* 3 sections */
+            height: 100vh;
+            will-change: transform;
+            transition: transform 0.1s linear;
+            /* Slight smoothing */
+        }
+
+        .horizontal-track section {
+            width: 100vw;
+            height: 100vh;
+            flex-shrink: 0;
+            padding: 0 10%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            opacity: 1 !important;
+            /* Force opacity for horizontal sections */
+            transform: none !important;
+        }
+
+        /* Adjust specific section styles for horizontal view */
+        #services {
+            background-color: #f3efe6;
+        }
+
+        #portfolio {
+            background-color: var(--bg);
+        }
+
+        /* --- Sections --- */
+        section {
+            padding: 120px 10%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .section-header .divider {
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+
+        /* --- Tentang Kami --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: 100px;
+            height: 100px;
+            background: var(--accent);
+            z-index: -1;
+            border-radius: 15px;
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+        }
+
+        /* --- Layanan --- */
+        .services-grid {
+            display: flex;
+            gap: 2.5rem;
+            justify-content: center;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 3.5rem 2.5rem;
+            border-radius: 24px;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid rgba(0, 0, 0, 0.03);
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .service-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.05);
+        }
+
+        .icon-box {
+            width: 80px;
+            height: 80px;
+            background: var(--bg);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            font-size: 2rem;
+            color: var(--accent);
+            transition: var(--transition);
+        }
+
+        .service-card:hover .icon-box {
+            background: var(--accent);
+            color: var(--white);
+        }
+
+        .service-card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        /* --- Portofolio --- */
+        .portfolio-grid {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+        }
+
+        .portfolio-item {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            cursor: pointer;
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(45, 27, 20, 0.9), transparent);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 2.5rem;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .portfolio-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        .portfolio-overlay h4 {
+            color: var(--white);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .portfolio-overlay p {
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        /* --- Kontak --- */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 4rem;
+            background: var(--white);
+            border-radius: 40px;
+            padding: 4rem;
+            box-shadow: 0 50px 100px rgba(0, 0, 0, 0.03);
+        }
+
+        .contact-info h3 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--bg);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary);
+            font-size: 1.2rem;
+        }
+
+        .contact-form .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 1.2rem 1.5rem;
+            background: var(--bg);
+            border: 2px solid transparent;
+            border-radius: 15px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: var(--accent);
+            background: var(--white);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--primary);
+            color: var(--white);
+            padding: 80px 10% 40px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 60px;
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-logo span {
+            color: var(--accent);
+        }
+
+        .footer-links h4 {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: var(--accent);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 1rem;
+        }
+
+        .footer-links ul li a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links ul li a:hover {
+            color: var(--white);
+            padding-left: 10px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+        }
+
+        /* --- Animations --- */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 3rem;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+                padding: 2.5rem;
+            }
+
+            .services-grid,
+            .portfolio-grid {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                padding-bottom: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 1rem 5%;
+            }
+
+            nav {
+                display: none;
+            }
+
+            /* Could add a burger menu later */
+            .hero {
+                text-align: center;
+                padding: 0 5%;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .cta-group {
+                justify-content: center;
+                flex-direction: column;
+            }
+
+            .section-header h2 {
+                font-size: 2.2rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header id="navbar">
+        <a href="#" class="logo">Kampus<span>Khupi</span></a>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">Tentang</a></li>
+                <li><a href="#services">Layanan</a></li>
+                <li><a href="#portfolio">Portofolio</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Seduh Masa Depan <span>Digital</span> Anda.</h1>
+            <p>Kampus Khupi menghadirkan solusi website UMKM yang diracik khusus untuk meningkatkan kredibilitas dan
+                jangkauan bisnis Anda di era digital.</p>
+            <div class="cta-group">
+                <a href="#contact" class="btn btn-primary">Mulai Proyek</a>
+                <a href="#portfolio" class="btn btn-outline">Lihat Karya</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="horizontal-scroll-container">
+        <div class="sticky-wrapper">
+            <div class="horizontal-track">
+                <section id="about">
+                    <div class="about-grid"
+                        style="display: flex; gap: 4rem; align-items: flex-start; justify-content: center; max-width: 1200px; margin: 0 auto;">
+                        <!-- Column 1: Identity -->
+                        <div class="about-col identity" style="flex: 1; min-width: 300px;">
+                            <div class="about-image" style="margin-bottom: 2rem;">
+                                <img src="suasana-kerja.png" alt="Suasana Kerja Kampus Khupi">
+                            </div>
+                            <div class="section-header" style="text-align: left; margin-bottom: 0;">
+                                <span
+                                    style="color: var(--accent); font-weight: 600; letter-spacing: 2px; text-transform: uppercase; font-size: 0.8rem;">Cerita
+                                    Kami</span>
+                                <h2 style="margin-top: 0.5rem; font-size: 2.5rem;">Tentang Kampus Khupi</h2>
+                                <div class="divider" style="margin: 0;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Column 2: Story -->
+                        <div class="about-col story" style="flex: 1.2; min-width: 350px;">
+                            <h3
+                                style="font-style: italic; color: var(--secondary); margin-bottom: 1.5rem; font-weight: 400; border-left: 3px solid var(--accent); padding-left: 20px; font-size: 1.2rem; line-height: 1.4;">
+                                "Menyeduh masa depan digital bisnis Anda dengan racikan teknologi dan estetika yang
+                                sempurna."
+                            </h3>
+                            <p style="margin-bottom: 1.5rem;">Kampus Khupi hadir sebagai jembatan bagi pelaku UMKM untuk
+                                melompat lebih tinggi ke kancah digital. Kami percaya bahwa setiap brand memiliki cerita
+                                unik yang layak ditampilkan secara profesional.</p>
+                            <p>Kami tidak hanya membangun website, kami membangun identitas yang fungsional dan berkelas
+                                untuk pertumbuhan jangka panjang bisnis Anda.</p>
+                        </div>
+
+                        <!-- Column 3: Values -->
+                        <div class="about-col values" style="flex: 1; min-width: 300px;">
+                            <h4
+                                style="font-family: 'Outfit'; font-size: 1.2rem; margin-bottom: 1.5rem; color: var(--primary);">
+                                Nilai Utama Kami:</h4>
+                            <div class="about-features" style="display: flex; flex-direction: column; gap: 1rem;">
+                                <div class="feat-item"
+                                    style="display: flex; align-items: center; gap: 12px; background: rgba(198, 166, 100, 0.05); padding: 12px; border-radius: 12px;">
+                                    <span style="font-size: 1.2rem;">✨</span>
+                                    <p style="margin: 0; font-weight: 600; font-size: 0.9rem; color: var(--primary);">
+                                        Desain Eksklusif</p>
+                                </div>
+                                <div class="feat-item"
+                                    style="display: flex; align-items: center; gap: 12px; background: rgba(198, 166, 100, 0.05); padding: 12px; border-radius: 12px;">
+                                    <span style="font-size: 1.2rem;">🚀</span>
+                                    <p style="margin: 0; font-weight: 600; font-size: 0.9rem; color: var(--primary);">
+                                        Performa Tinggi</p>
+                                </div>
+                                <div class="feat-item"
+                                    style="display: flex; align-items: center; gap: 12px; background: rgba(198, 166, 100, 0.05); padding: 12px; border-radius: 12px;">
+                                    <span style="font-size: 1.2rem;">💎</span>
+                                    <p style="margin: 0; font-weight: 600; font-size: 0.9rem; color: var(--primary);">
+                                        Kualitas Premium</p>
+                                </div>
+                                <div class="feat-item"
+                                    style="display: flex; align-items: center; gap: 12px; background: rgba(198, 166, 100, 0.05); padding: 12px; border-radius: 12px;">
+                                    <span style="font-size: 1.2rem;">🤝</span>
+                                    <p style="margin: 0; font-weight: 600; font-size: 0.9rem; color: var(--primary);">
+                                        Partner Strategis</p>
+                                </div>
+                            </div>
+                            <a href="#services" class="btn btn-primary"
+                                style="margin-top: 2rem; display: inline-block; width: 100%; text-align: center;">Mulai
+                                Sekarang</a>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="services">
+                    <div style="max-width: 1200px; margin: 0 auto; width: 100%;">
+                        <div class="section-header" style="text-align: center;">
+                            <h2>Layanan Kami</h2>
+                            <div class="divider" style="margin: 0 auto;"></div>
+                        </div>
+                        <div class="services-grid" style="justify-content: center;">
+                            <div class="service-card">
+                                <div class="icon-box">☕</div>
+                                <h3>Web Profile UMKM</h3>
+                                <p>Landing page responsif yang dirancang khusus untuk memamerkan produk dan profil
+                                    bisnis
+                                    Anda dengan elegan.</p>
+                            </div>
+                            <div class="service-card">
+                                <div class="icon-box">🎨</div>
+                                <h3>Desain UI/UX</h3>
+                                <p>Tampilan antarmuka yang modern dan intuitif, memastikan pelanggan Anda betah
+                                    berlama-lama
+                                    di website.</p>
+                            </div>
+                            <div class="service-card">
+                                <div class="icon-box">🚀</div>
+                                <h3>Optimasi SEO</h3>
+                                <p>Layanan dasar SEO agar bisnis Anda mudah ditemukan di mesin pencari dan menjangkau
+                                    lebih
+                                    banyak audiens.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="portfolio">
+                    <div style="max-width: 1200px; margin: 0 auto; width: 100%;">
+                        <div class="section-header" style="text-align: center;">
+                            <h2>Portofolio Kami</h2>
+                            <div class="divider" style="margin: 0 auto;"></div>
+                        </div>
+                        <div class="portfolio-grid" style="justify-content: center;">
+                            <div class="portfolio-item">
+                                <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&q=80&w=600"
+                                    alt="Project 1">
+                                <div class="portfolio-overlay">
+                                    <h4>Kopi Senja Utama</h4>
+                                    <p>Web Profile & Branding</p>
+                                </div>
+                            </div>
+                            <div class="portfolio-item">
+                                <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&q=80&w=600"
+                                    alt="Project 2">
+                                <div class="portfolio-overlay">
+                                    <h4>Batik Nusantara</h4>
+                                    <p>E-Commerce Design</p>
+                                </div>
+                            </div>
+                            <div class="portfolio-item">
+                                <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&q=80&w=600"
+                                    alt="Project 3">
+                                <div class="portfolio-overlay">
+                                    <h4>Crafty Woodworks</h4>
+                                    <p>Corporate Identity</p>
+                                </div>
+                            </div>
+                            <div class="portfolio-item">
+                                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=80&w=600"
+                                    alt="Project 4">
+                                <div class="portfolio-overlay">
+                                    <h4>Urban Greenery</h4>
+                                    <p>Landing Page</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <section id="contact">
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Mari Berkolaborasi.</h3>
+                <p style="margin-bottom: 2rem; color: var(--text-muted);">Punya pertanyaan atau ingin mulai membangun
+                    website impian Anda? Hubungi kami sekarang.</p>
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <div>
+                        <p style="font-weight: 600;">Lokasi</p>
+                        <p style="color: var(--text-muted);">Jl. Kopi No. 12, Jakarta Selatan</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📧</div>
+                    <div>
+                        <p style="font-weight: 600;">Email</p>
+                        <p style="color: var(--text-muted);">halo@kampuskhupi.id</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📱</div>
+                    <div>
+                        <p style="font-weight: 600;">WhatsApp</p>
+                        <p style="color: var(--text-muted);">+62 812 3456 7890</p>
+                    </div>
+                </div>
+            </div>
+            <form class="contact-form">
+                <div class="form-group">
+                    <input type="text" placeholder="Nama Lengkap" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Alamat Email" required>
+                </div>
+                <div class="form-group">
+                    <textarea rows="5" placeholder="Ceritakan Bisnis Anda..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Kirim Pesan</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="footer-logo">Kampus<span>Khupi</span></div>
+                <p style="color: rgba(255,255,255,0.7); max-width: 300px;">Partner digital terpercaya untuk pertumbuhan
+                    UMKM Indonesia. Berkualitas, Modern, dan Berkelas.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Navigasi</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">Tentang Kami</a></li>
+                    <li><a href="#services">Layanan</a></li>
+                    <li><a href="#portfolio">Portofolio</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Media Sosial</h4>
+                <ul>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                    <li><a href="#">Twitter/X</a></li>
+                    <li><a href="#">Facebook</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Kampus Khupi. All rights reserved. Created with ☕ for Indonesian UMKM.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Horizontal Scroll Logic
+        const track = document.querySelector('.horizontal-track');
+        const scrollContainer = document.querySelector('.horizontal-scroll-container');
+
+        window.addEventListener('scroll', () => {
+            const containerTop = scrollContainer.offsetTop;
+            const containerHeight = scrollContainer.offsetHeight;
+            const windowHeight = window.innerHeight;
+            const scrollPos = window.pageYOffset;
+
+            if (scrollPos >= containerTop && scrollPos <= containerTop + containerHeight - windowHeight) {
+                const progress = (scrollPos - containerTop) / (containerHeight - windowHeight);
+                const maxTranslate = track.offsetWidth - window.innerWidth;
+                const translateX = progress * maxTranslate;
+                track.style.transform = `translateX(-${translateX}px)`;
+            } else if (scrollPos < containerTop) {
+                track.style.transform = `translateX(0px)`;
+            } else if (scrollPos > containerTop + containerHeight - windowHeight) {
+                const maxTranslate = track.offsetWidth - window.innerWidth;
+                track.style.transform = `translateX(-${maxTranslate}px)`;
+            }
+        });
+
+        // Intersection Observer for Reveal Animations (Vertical Sections only)
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Apply reveal animation only to non-horizontal sections
+        document.querySelectorAll('section:not(.horizontal-track section)').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(50px)';
+            section.style.transition = 'all 0.8s ease-out';
+            observer.observe(section);
+        });
+    </script>
+</body>
+
+</html>
